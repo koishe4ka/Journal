@@ -1,0 +1,102 @@
+﻿<Window x:Class="Journal.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Journal"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <TabControl Margin="10">
+        <TabItem Header="Журнал посещаемости">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <GroupBox Header="Новый студент" Grid.Row="0" Padding="8" Margin="0,0,0,10">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="ФИО:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox x:Name="TxtStudentName" Width="230" Margin="0,0,15,0"/>
+                        <TextBlock Text="Группа:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox x:Name="TxtGroupName" Width="100" Margin="0,0,15,0"/>
+                        <Button Content="Добавить студента" Padding="12,3" Click="BtnAddStudent_Click"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Отметка посещаемости" Grid.Row="1" Padding="8" Margin="0,0,0,10">
+                    <WrapPanel Orientation="Horizontal">
+                        <TextBlock Text="Студент:" VerticalAlignment="Center" Margin="0,0,5,5"/>
+                        <ComboBox x:Name="CmbStudents" Width="180" DisplayMemberPath="FullName" Margin="0,0,10,5"/>
+
+                        <TextBlock Text="Предмет:" VerticalAlignment="Center" Margin="0,0,5,5"/>
+                        <TextBox x:Name="TxtSubject" Width="130" Text="Программирование" Margin="0,0,10,5"/>
+
+                        <TextBlock Text="Дата:" VerticalAlignment="Center" Margin="0,0,5,5"/>
+                        <DatePicker x:Name="DpDate" Width="110" Margin="0,0,10,5"/>
+
+                        <TextBlock Text="Часы:" VerticalAlignment="Center" Margin="0,0,5,5"/>
+                        <TextBox x:Name="TxtHours" Width="35" Text="2" Margin="0,0,10,5"/>
+
+                        <TextBlock Text="Статус:" VerticalAlignment="Center" Margin="0,0,5,5"/>
+                        <ComboBox x:Name="CmbStatus" Width="140" Margin="0,0,10,5">
+                            <ComboBoxItem Content="Неуважительная" Tag="AbsentUnexcused" IsSelected="True"/>
+                            <ComboBoxItem Content="Уважительная" Tag="AbsentExcused"/>
+                            <ComboBoxItem Content="Присутствовал" Tag="Present"/>
+                        </ComboBox>
+
+                        <Button Content="Добавить запись" Padding="12,3" Margin="0,0,0,5" Click="BtnAddRecord_Click"/>
+                    </WrapPanel>
+                </GroupBox>
+
+                <DataGrid x:Name="GridRecords" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat=dd.MM.yyyy}" Width="100"/>
+                        <DataGridTextColumn Header="Студент" Binding="{Binding StudentName}" Width="210"/>
+                        <DataGridTextColumn Header="Группа" Binding="{Binding GroupName}" Width="90"/>
+                        <DataGridTextColumn Header="Дисциплина" Binding="{Binding Subject}" Width="180"/>
+                        <DataGridTextColumn Header="Часы" Binding="{Binding Hours}" Width="60"/>
+                        <DataGridTextColumn Header="Статус" Binding="{Binding StatusText}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <Button Content="Удалить выбранную запись" Grid.Row="3" HorizontalAlignment="Right" Padding="12,4" Margin="0,8,0,0" Click="BtnDeleteRecord_Click"/>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Статистика прогулов за месяц">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+                    <TextBlock Text="Месяц (1-12):" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox x:Name="TxtStatMonth" Width="45" Margin="0,0,15,0"/>
+
+                    <TextBlock Text="Год:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox x:Name="TxtStatYear" Width="60" Margin="0,0,15,0"/>
+
+                    <TextBlock Text="Группа:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <ComboBox x:Name="CmbStatGroup" Width="130" Margin="0,0,15,0"/>
+
+                    <Button Content="Рассчитать" Padding="14,3" Click="BtnCalcStats_Click"/>
+                </StackPanel>
+
+                <DataGrid x:Name="GridStats" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ФИО студента" Binding="{Binding StudentName}" Width="250"/>
+                        <DataGridTextColumn Header="Группа" Binding="{Binding GroupName}" Width="110"/>
+                        <DataGridTextColumn Header="Всего пропущено (ч.)" Binding="{Binding TotalMissedHours}" Width="150"/>
+                        <DataGridTextColumn Header="Неуважительные (ч.)" Binding="{Binding UnexcusedHours}" Width="160"/>
+                        <DataGridTextColumn Header="Уважительные (ч.)" Binding="{Binding ExcusedHours}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+    </TabControl>
+
+</Window>
